@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweden Domestic Flights</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>✈️ Sweden Domestic Flights</h1>
+    
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('airport')">Search by Airport</button>
+      <button class="tab" onclick="showTab('route')">Search by Route</button>
+    </div>
+
+    <div id="tab-airport" class="tab-content">
+      <div class="search-form">
+        <div class="input-group">
+          <label for="airport">From Airport</label>
+          <select id="airport">
+            <option value="ARN">ARN - Stockholm Arlanda</option>
+            <option value="BMA">BMA - Stockholm Bromma</option>
+            <option value="GOT">GOT - Gothenburg Landvetter</option>
+            <option value="MMX">MMX - Malmö</option>
+            <option value="LLA">LLA - Luleå</option>
+            <option value="UME">UME - Umeå</option>
+            <option value="VBY">VBY - Visby</option>
+            <option value="KRN">KRN - Kiruna</option>
+            <option value="RNB">RNB - Ronneby</option>
+            <option value="VST">VST - Västerås</option>
+            <option value="ORB">ORB - Örebro</option>
+            <option value="NYO">NYO - Nyköping</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+        
+        <button onclick="searchAirport()">Search Flights</button>
+      </div>
+    </div>
+
+    <div id="tab-route" class="tab-content hidden">
+      <div class="search-form">
+        <div class="input-group">
+          <label for="from-city">From</label>
+          <select id="from-city">
+            <option value="ARN">Stockholm Arlanda</option>
+            <option value="BMA">Stockholm Bromma</option>
+            <option value="GOT">Gothenburg Landvetter</option>
+            <option value="MMX">Malmö</option>
+            <option value="LLA">Luleå</option>
+            <option value="UME">Umeå</option>
+            <option value="VBY">Visby</option>
+            <option value="KRN">Kiruna</option>
+            <option value="RNB">Ronneby</option>
+            <option value="VST">Västerås</option>
+            <option value="ORB">Örebro</option>
+            <option value="NYO">Nyköping</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="to-city">To</label>
+          <select id="to-city">
+            <option value="ARN">Stockholm Arlanda</option>
+            <option value="BMA">Stockholm Bromma</option>
+            <option value="GOT">Gothenburg Landvetter</option>
+            <option value="MMX">Malmö</option>
+            <option value="LLA">Luleå</option>
+            <option value="UME">Umeå</option>
+            <option value="VBY">Visby</option>
+            <option value="KRN">Kiruna</option>
+            <option value="RNB">Ronneby</option>
+            <option value="VST">Västerås</option>
+            <option value="ORB">Örebro</option>
+            <option value="NYO">Nyköping</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="route-date">Date</label>
+          <input type="date" id="route-date">
+        </div>
+        
+        <button onclick="searchRoute()">Search Flights</button>
+      </div>
+    </div>
+
+    <div id="loading" class="hidden">Loading...</div>
+    <div id="error" class="error hidden"></div>
+    
+    <div id="results">
+      <h2>Domestic Departures</h2>
+      <div id="flights-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
