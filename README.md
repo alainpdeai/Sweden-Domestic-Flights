@@ -26,7 +26,7 @@ SWEDAVIA_API_KEY=your_api_key_here
 
 4. Run the server:
 ```bash
-uvicorn backend.main:app --reload
+python -m uvicorn backend.main:app --reload 
 ```
 
 5. Open browser:
